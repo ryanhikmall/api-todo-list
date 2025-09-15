@@ -53,9 +53,7 @@ exports.login = async (req, res) => {
     const { email, password } = req.body;
 
     if (!email || !password) {
-      return res
-        .status(400)
-        .json({ message: "email dan password wajib diisi" });
+      return res.status(400).json({ message: "2 field ini wajib diisi" });
     }
 
     const user = await User.findOne({ email: email });
